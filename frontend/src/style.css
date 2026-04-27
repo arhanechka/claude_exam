@@ -1,0 +1,275 @@
+/* ── Variables ─────────────────────────────────── */
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --incorrect: #ef4444;
+  --incorrect-bg: #fef2f2;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --max-width: 680px;
+}
+
+/* ── Reset ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+#app {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+/* ── Card ───────────────────────────────────────── */
+.quiz-card,
+.status-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+/* ── Progress ───────────────────────────────────── */
+.progress-info {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ── Question ───────────────────────────────────── */
+.question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Options ────────────────────────────────────── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.option:hover:not(.correct):not(.incorrect) {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.option input[type="radio"] {
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.option-label {
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+  min-width: 1.25rem;
+}
+
+.option-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.option.correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+}
+
+.option.correct .option-label {
+  color: var(--correct);
+}
+
+.option.incorrect {
+  border-color: var(--incorrect);
+  background: var(--incorrect-bg);
+}
+
+.option.incorrect .option-label {
+  color: var(--incorrect);
+}
+
+/* ── Feedback ───────────────────────────────────── */
+.feedback {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.feedback.correct {
+  background: var(--correct-bg);
+  color: #16a34a;
+}
+
+.feedback.incorrect {
+  background: var(--incorrect-bg);
+  color: #dc2626;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-submit,
+.btn-next,
+.btn-restart {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-submit:hover:not(:disabled),
+.btn-next:hover,
+.btn-restart:hover {
+  background: var(--primary-hover);
+}
+
+/* ── Score ──────────────────────────────────────── */
+.score-card {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.score-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.score-display {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.score-max {
+  font-size: 2rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.grade {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.score-detail {
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+/* ── Loading / Error ────────────────────────────── */
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.error-card h2 {
+  color: var(--incorrect);
+  margin-bottom: 0.75rem;
+}
+
+.error-card p {
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.hint code {
+  display: inline-block;
+  margin-top: 0.4rem;
+  background: #f3f4f6;
+  padding: 0.3em 0.6em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  word-break: break-all;
+}
